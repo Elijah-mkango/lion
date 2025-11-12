@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TIYENI TISEWERE TICHOTSE NKHAWA!</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>TIYENI TISEWERE TICHOTSE NKHAWA!</h1>
+  <nav>
+    <button class="tab active" data-tab="snake">Snake</button>
+    <button class="tab" data-tab="t3">Tic Tac Toe</button>
+    <button class="tab" data-tab="guess">Guess Number</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Snake -->
+  <section id="snake" class="panel">
+    <div class="snake-wrap">
+      <div class="snake-top">
+        <span class="badge">Score: <strong id="score">0</strong></span>
+        <span class="badge">High: <strong id="high">0</strong></span>
+        <div class="controls-row">
+          <button id="startBtn">Start</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+          <label class="badge">Speed:
+            <select id="speedSel">
+              <option value="140">Easy</option>
+              <option value="110">Normal</option>
+              <option value="80">Fast</option>
+              <option value="60">Insane</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <canvas id="snakeCanvas" width="360" height="360"></canvas>
+      <div class="controls-row">
+        <div class="dpad" aria-label="On-screen controls">
+          <button class="ghost"></button>
+          <button id="upBtn">↑</button>
+          <button class="ghost"></button>
+          <button id="leftBtn">←</button>
+          <button class="ghost"></button>
+          <button id="rightBtn">→</button>
+          <button class="ghost"></button>
+          <button id="downBtn">↓</button>
+          <button class="ghost"></button>
+        </div>
+        <p class="legend">Swipe on the canvas or use the arrows. Avoid hitting walls or yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tic Tac Toe -->
+  <section id="t3" class="panel" style="display:none;">
+    <div class="t3-wrap">
+      <div class="controls-row">
+        <button id="t3Reset">New game</button>
+        <label class="badge">Mode:
+          <select id="t3Mode">
+            <option value="ai">Play vs AI</option>
+            <option value="pvp">Two players</option>
+          </select>
+        </label>
+      </div>
+      <div class="status" id="t3Status">Your turn: <strong>X</strong></div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+
+  <!-- Guess Number -->
+  <section id="guess" class="panel" style="display:none;">
+    <div class="guess-wrap">
+      <p>I'm thinking of a number between 1 and 100.</p>
+      <input type="number" id="guessInput" placeholder="Enter your guess" />
+      <button id="guessBtn">Guess</button>
+      <button id="guessReset">New Game</button>
+      <p id="guessStatus" class="status"></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
